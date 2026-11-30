@@ -8,3 +8,9 @@ export function stepStates(useCase, doneSteps) {
   })
   return { steps, blockedBy }
 }
+
+/** Sin pasos en el catálogo, el guía no bloquea el paso a desafíos. */
+export function guideStepsComplete(states) {
+  if (!states?.length) return true
+  return states.every((step) => step.done)
+}

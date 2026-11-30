@@ -1,6 +1,6 @@
 import { ArrowRight, Bot, TriangleAlert } from 'lucide-react'
 import { useSkillbotData } from '../context/SkillbotData'
-import { stepStates } from '../lib/steps'
+import { guideStepsComplete, stepStates } from '../lib/steps'
 import { CaseSteps } from './CaseSteps'
 
 export function arrangeTools(tools) {
@@ -23,7 +23,7 @@ export function CaseGuide({ useCase, onContinue }) {
   const guideCase = { ...useCase, steps }
   const { steps: states } = stepStates(guideCase, data.doneSteps[useCase.id])
   const remaining = states.filter((step) => !step.done).length
-  const ready = states.length > 0 && remaining === 0
+  const ready = guideStepsComplete(states)
   const { recommended, others } = arrangeTools(useCase.tools)
 
   return (

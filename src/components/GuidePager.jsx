@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Bot, Flag, Sparkles, TriangleAlert } from 'lucide-react'
 import { useSkillbotData } from '../context/SkillbotData'
-import { stepStates } from '../lib/steps'
+import { guideStepsComplete, stepStates } from '../lib/steps'
 import { guideStepGroups, isCondensedPracticeGuide } from '../lib/practiceFlow'
 import { arrangeTools } from './CaseGuide'
 import { CaseFlowScene } from './CaseFlowScene'
@@ -22,7 +22,7 @@ export function GuidePager({ useCase, onContinue, onExit, onBackIntro }) {
   const guideCase = { ...useCase, steps }
   const { steps: states } = stepStates(guideCase, data.doneSteps[useCase.id])
   const remaining = states.filter((step) => !step.done).length
-  const ready = states.length > 0 && remaining === 0
+  const ready = guideStepsComplete(states)
 
   const condensed = isCondensedPracticeGuide(useCase)
   const slides = useMemo(() => {

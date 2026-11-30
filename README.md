@@ -55,7 +55,7 @@ El schema vive en [supabase/migrations/](supabase/migrations/) y los datos inici
 13. Pegar y ejecutar [supabase/migrations/20261027200000_help_community.sql](supabase/migrations/20261027200000_help_community.sql) (centro de ayuda).
 14. Pegar y ejecutar [supabase/migrations/20261027210000_help_community_auth.sql](supabase/migrations/20261027210000_help_community_auth.sql).
 15. Pegar y ejecutar [supabase/migrations/20261103120000_onboarding_model.sql](supabase/migrations/20261103120000_onboarding_model.sql).
-16. En una query nueva, pegar y ejecutar [supabase/seed.sql](supabase/seed.sql). El seed deja 53 casos publicados: los 8 originales y 45 para emprendedores.
+16. En una query nueva, pegar y ejecutar [supabase/seed.sql](supabase/seed.sql) y después [supabase/seeds/practice_gap_fill.sql](supabase/seeds/practice_gap_fill.sql). El seed deja 53 casos publicados con práctica de opción múltiple (3 desafíos × 3 opciones cada uno).
 
 La activación de Auth (Email provider, Site URL, usuarios de prueba) está en [SUPABASE_SETUP.md](SUPABASE_SETUP.md).
 
@@ -182,7 +182,7 @@ El provider carga todo al montar (catálogo, etiquetas y onboarding incluidos) y
 
 ## El catálogo de casos de uso
 
-Los casos viven en la base y se cargan desde [supabase/seed.sql](supabase/seed.sql). El catálogo publicado tiene 53 casos: 8 originales y 45 nuevos (15 de Marketing, 15 de Finanzas y 15 de Administración). Los originales también tienen etiquetas y área, salvo `estudiar-material`, que queda sin área y solo aparece en Todas. Once tienen práctica completa (los 8 originales más `auditoria-instagram`, `diagnostico-financiero` y `pedidos-multicanal`). Los otros 42 son fichas: se pueden abrir, muestran la situación y el error frecuente, no habilitan desafíos y no entran en el porcentaje de progreso ni en el caso del día. Explorar filtra solo por área de negocio. Para agregar o editar un caso alcanza con tocar el seed y volver a correrlo. Las pantallas de detalle se arman con lo que trae cada caso.
+Los casos viven en la base y se cargan desde [supabase/seed.sql](supabase/seed.sql) y [supabase/seeds/practice_gap_fill.sql](supabase/seeds/practice_gap_fill.sql). El catálogo publicado tiene 53 casos: 8 originales y 45 para emprendedores (15 Marketing, 15 Finanzas, 15 Administración). Los **53** tienen práctica completa: campos, plantilla de pedido y tres desafíos de opción múltiple. Tres casos (`auditoria-instagram`, `diagnostico-financiero`, `pedidos-multicanal`) tienen además guía manual en el seed principal; el resto del bloque 2.0 usa contenido generado por `node scripts/generate-missing-practice.mjs`. Auditoría local: `node scripts/audit-practice-catalog.mjs`.
 
 - `use_cases.icon` es el nombre de un ícono de `lucide-react`. Tiene que estar en `caseIcons` en [src/components/icons.js](src/components/icons.js); si no, se muestra uno genérico.
 - `use_cases.skill_id` define qué habilidad sube al resolverlo.
@@ -199,7 +199,7 @@ Las tablas de progreso tienen foreign key hacia `use_cases`, así que no pueden 
 
 Cada cuenta Auth arranca en cero: 0 XP, 0%, sin racha, habilidades en 0% y los cuatro logros bloqueados. Todo se llena practicando.
 
-[supabase/seeds/reset_progress.sql](supabase/seeds/reset_progress.sql) devuelve a cero el progreso de **un** perfil. Hay que pegar el uuid en `target_profile_id`; el sentinela `00000000-...` aborta. **No se aplica solo**: el `config.toml` carga únicamente `seed.sql`. El reset global está en `supabase/seeds/reset_all_progress_destructive.sql` y no es el script estándar.
+[supabase/seeds/reset_progress.sql](supabase/seeds/reset_progress.sql) devuelve a cero el progreso de **un** perfil. Hay que pegar el uuid en `target_profile_id`; el sentinela `00000000-...` aborta. **No se aplica solo** con `db reset`: el `config.toml` carga `seed.sql` y `seeds/practice_gap_fill.sql`. El reset global está en `supabase/seeds/reset_all_progress_destructive.sql` y no es el script estándar.
 
 ### Cómo se desbloquean los logros
 

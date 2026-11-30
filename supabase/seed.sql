@@ -700,8 +700,8 @@ insert into public.use_case_fields (id, use_case_id, "key", label, type, placeho
 
 -- SkillBot 2.0 — 45 casos para emprendedores, además de los 8 ya publicados.
 -- No borra esos 8, ni su guía, ni el progreso. Los ids de este bloque son otros.
--- 42 fichas no tienen pasos, campos ni desafíos: la pantalla muestra que la práctica no está armada.
--- Tres casos sí tienen guía completa: auditoria-instagram, diagnostico-financiero y pedidos-multicanal.
+-- Práctica MC (campos, plantilla, 3 desafíos): ver también supabase/seeds/practice_gap_fill.sql
+-- Guía manual completa además del bloque generado: auditoria-instagram, diagnostico-financiero, pedidos-multicanal.
 -- Las etiquetas usan solo ids de onboarding_options. Reejecutar este bloque no duplica filas.
 insert into public.use_cases (id, title, summary, situation, skill_id, difficulty, estimated_minutes, icon, color, common_mistake, learning_outcome, xp_reward, status, sort_order, area, output_template) values
   ($q705ba215c5$auditoria-instagram$q705ba215c5$, $q7b29ce2c44$Auditar una cuenta de Instagram con tus propias métricas$q7b29ce2c44$, $q07e40ec291$Interpretá el período de una cuenta profesional con los números que copiás de Estadísticas, sin conectar la cuenta a ninguna herramienta.$q07e40ec291$, $qd65c812984$Publicás seguido y no sabés si el alcance, las visitas al perfil o los clics al enlace justifican seguir con el mismo tipo de piezas. La contraseña no se comparte: el análisis sale de lo que vos pegás.$qd65c812984$, $qac1d8e49d5$analisis$qac1d8e49d5$, $q0c77aeece8$Media$q0c77aeece8$, 40, $q50e19fda0d$Image$q50e19fda0d$, $qb0f7f12833$pink$qb0f7f12833$, $qdfc461af63$Pedirle a la IA que entre a la cuenta o que diga que creciste sin pegar los números del período.$qdfc461af63$, $q34f7babb60$Leer métricas que exportaste y pedir cambios solo sobre esos datos.$q34f7babb60$, 40, $qc2807535f2$published$qc2807535f2$, 101, $qa286075043$marketing$qa286075043$, $q720a4e9ba9$Quiero auditar una cuenta de Instagram con datos que yo pego. No tenés acceso a la cuenta y no digas que te conectaste.

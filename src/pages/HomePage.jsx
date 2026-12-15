@@ -2,18 +2,10 @@ import { ArrowRight, MessagesSquare, Search } from 'lucide-react'
 import { useSkillbotData } from '../context/SkillbotData'
 import { caseOfTheDay } from '../lib/daily'
 import { BUSINESS_AREAS, primaryReason, recommendationText, selectRecommendations } from '../lib/matching'
+import { startedCases } from '../lib/progress'
 import { Layout } from '../components/Layout'
 import { UseCaseCard } from '../components/UseCaseCard'
 import { caseIcon } from '../components/icons'
-
-function startedCases(useCases, progress) {
-  return useCases
-    .filter((item) => {
-      const entry = progress[item.id]
-      return entry && entry.status !== 'completed' && entry.progress < 100
-    })
-    .sort((a, b) => String(progress[b.id].updated_at ?? '').localeCompare(String(progress[a.id].updated_at ?? '')))
-}
 
 function completedCases(useCases, progress) {
   return useCases.filter((item) => progress[item.id]?.status === 'completed' || progress[item.id]?.progress >= 100)
@@ -31,6 +23,32 @@ export function HomePage({ setPage, openCase, onExplore }) {
   const completed = completedCases(data.useCases, data.progress)
   const options = data.onboarding?.options
 
+  const resume = (
+    <>
+      <div className="section-heading">
+        <div>
+          <h2>Seguí donde quedaste</h2>
+          <p>{started.length ? 'Los casos que empezaste y todavía no terminaste.' : 'Todavía no empezaste ningún caso.'}</p>
+        </div>
+        <button type="button" className="text-button" onClick={() => onExplore('todos')}>
+          Ver todos los casos <ArrowRight size={14} />
+        </button>
+      </div>
+      {started.length > 0 ? (
+        <div className="use-cases-grid">
+          {started.map((item) => <UseCaseCard key={item.id} item={item} onOpen={(id) => openCase(id, 'inicio')} />)}
+        </div>
+      ) : (
+        <div className="home-empty">
+          <p>{daily ? 'Empezá por el caso de hoy o buscá uno parecido a lo que necesitás.' : 'Buscá un caso parecido a lo que necesitás.'}</p>
+          <button type="button" className="secondary" onClick={() => onExplore('todos')}>
+            <Search size={15} /> Explorar casos
+          </button>
+        </div>
+      )}
+    </>
+  )
+
   return (
     <Layout page="inicio" setPage={setPage}>
       <section className="page home-page">
@@ -46,6 +64,8 @@ export function HomePage({ setPage, openCase, onExplore }) {
         {!data.useCases.length && (
           <p className="home-empty">El catálogo todavía no tiene casos publicados.</p>
         )}
+
+        {started.length > 0 && resume}
 
         {!personalized && data.useCases.length > 0 && (
           <div className="home-invite">
@@ -102,27 +122,7 @@ export function HomePage({ setPage, openCase, onExplore }) {
           ))}
         </div>
 
-        <div className="section-heading">
-          <div>
-            <h2>Seguí donde quedaste</h2>
-            <p>{started.length ? 'Los casos que empezaste y todavía no terminaste.' : 'Todavía no empezaste ningún caso.'}</p>
-          </div>
-          <button type="button" className="text-button" onClick={() => onExplore('todos')}>
-            Ver todos los casos <ArrowRight size={14} />
-          </button>
-        </div>
-        {started.length > 0 ? (
-          <div className="use-cases-grid">
-            {started.map((item) => <UseCaseCard key={item.id} item={item} onOpen={(id) => openCase(id, 'inicio')} />)}
-          </div>
-        ) : (
-          <div className="home-empty">
-            <p>{daily ? 'Empezá por el caso de hoy o buscá uno parecido a lo que necesitás.' : 'Buscá un caso parecido a lo que necesitás.'}</p>
-            <button type="button" className="secondary" onClick={() => onExplore('todos')}>
-              <Search size={15} /> Explorar casos
-            </button>
-          </div>
-        )}
+        {!started.length && resume}
 
         {completed.length > 0 && (
           <>

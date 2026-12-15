@@ -34,3 +34,21 @@ export function resumePractice({ useCase, values, doneSteps, donePositions }) {
   if (index === -1) return { stage: 'done', round: 0 }
   return { stage: 'practice', round: index }
 }
+
+// En la base la correcta es siempre la "a". Se mezclan al mostrarlas, siempre igual
+// para el mismo desafío, y cada opción conserva su letra original para el servidor.
+export function shuffledOptions(options, seed) {
+  let hash = 2166136261
+  const next = () => {
+    hash = Math.imul(hash ^ (hash >>> 15), 2246822507) >>> 0
+    hash = (hash ^ (hash >>> 13)) >>> 0
+    return hash
+  }
+  for (const char of String(seed)) hash = Math.imul(hash ^ char.codePointAt(0), 16777619) >>> 0
+  const list = [...(options ?? [])]
+  for (let index = list.length - 1; index > 0; index -= 1) {
+    const target = next() % (index + 1)
+    ;[list[index], list[target]] = [list[target], list[index]]
+  }
+  return list
+}

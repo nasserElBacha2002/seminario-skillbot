@@ -91,7 +91,7 @@ function Shell() {
   if (page === 'detalle' || page === 'desafio') {
     return <UseCasePage setPage={setPage} useCase={useCase} origin={origin} onAsk={askCommunity} />
   }
-  if (page === 'progreso') return <ProgressPage setPage={setPage} />
+  if (page === 'progreso') return <ProgressPage setPage={setPage} openCase={openCase} />
   if (page === 'ayuda') {
     return (
       <HelpPage

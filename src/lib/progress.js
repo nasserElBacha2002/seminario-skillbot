@@ -19,3 +19,13 @@ export function summarizePracticeProgress(useCases, progress) {
     overallProgress: totalCases ? Math.round(accumulated / totalCases) : 0,
   }
 }
+
+// Casos empezados y sin terminar, el más reciente primero.
+export function startedCases(useCases, progress) {
+  return (useCases ?? [])
+    .filter((item) => {
+      const entry = progress?.[item.id]
+      return entry && entry.status !== 'completed' && entry.progress < 100
+    })
+    .sort((a, b) => String(progress[b.id].updated_at ?? '').localeCompare(String(progress[a.id].updated_at ?? '')))
+}

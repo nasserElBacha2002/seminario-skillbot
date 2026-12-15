@@ -1,4 +1,4 @@
-const ORIGINS = new Set(['inicio', 'explorar', 'ayuda'])
+const ORIGINS = new Set(['inicio', 'explorar', 'ayuda', 'progreso'])
 
 function normalizePath(pathname) {
   const path = (pathname || '/').replace(/\/+$/, '')

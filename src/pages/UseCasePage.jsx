@@ -200,6 +200,7 @@ export function UseCasePage({ setPage, useCase, origin, onAsk }) {
               onAsk={onAsk}
               onExit={exitToOrigin}
               onStart={start}
+              onResume={ready && !completed && progress?.progress > 0 ? start : undefined}
               startLabel={
                 completed ? 'Repetir práctica' : progress?.progress > 0 ? 'Continuar práctica' : 'Empezar práctica'
               }
@@ -239,6 +240,7 @@ export function UseCasePage({ setPage, useCase, origin, onAsk }) {
         {stage === 'practice' && challenges[round] && (
           <PracticeRound
             key={`${useCase.id}-${round}`}
+            caseId={useCase.id}
             challenge={challenges[round]}
             index={round}
             total={challenges.length}

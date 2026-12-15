@@ -112,6 +112,7 @@ export function FichaPager({
   onStart,
   startLabel = 'Empezar práctica',
   onShowResult,
+  onResume,
 }) {
   const Icon = caseIcon(useCase)
   const isPractice = variant === 'practice'
@@ -320,6 +321,11 @@ export function FichaPager({
           {last && !isPractice && (
             <button type="button" className="secondary ficha-pager-secondary" onClick={() => onAsk(useCase.id)}>
               Preguntar
+            </button>
+          )}
+          {!last && onResume && (
+            <button type="button" className="secondary ficha-pager-secondary" onClick={onResume}>
+              Retomar práctica
             </button>
           )}
           {last && onShowResult && (

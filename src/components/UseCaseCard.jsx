@@ -12,7 +12,7 @@ export function UseCaseCard({ item, onOpen, reason = '' }) {
   const completed = entry?.status === 'completed' || progress === 100
   const started = !completed && (progress > 0 || entry?.status === 'in_progress')
   const ready = isPracticeReady(item)
-  const label = completed ? 'Abrir' : ready ? 'Practicar' : 'Ver ficha'
+  const label = completed ? 'Abrir' : started && ready ? 'Retomar' : ready ? 'Practicar' : 'Ver ficha'
   return (
     <article className="use-case-card">
       <div className="use-case-top">
@@ -29,7 +29,7 @@ export function UseCaseCard({ item, onOpen, reason = '' }) {
       <div className="case-meta">
         <span>{item.estimatedTime} · {item.difficulty}</span>
         {completed && <span className="done-mark">✓ Completado</span>}
-        {started && <span className="practice-mark">En práctica</span>}
+        {started && <span className="practice-mark">En curso · {progress}%</span>}
         {!completed && !started && <span>{ready ? 'Práctica' : 'Ficha'}</span>}
       </div>
       {reason && <p className="card-reason">{reason}</p>}

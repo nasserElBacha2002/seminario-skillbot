@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isPracticeReady } from './practice.js'
+import { isPracticeReady, shuffledOptions } from './practice.js'
 
 function practice(id) {
   return {
@@ -37,4 +37,17 @@ test('los campos del caso original cuentan aunque no traigan la marca de prácti
     outputTemplate: 'Columnas: {{columnas}}',
   }
   assert.equal(isPracticeReady(original), true)
+})
+
+test('las opciones se mezclan siempre igual, sin perder su letra original', () => {
+  const options = ['a', 'b', 'c'].map((letter) => ({ letter }))
+  const first = shuffledOptions(options, 'caso-1')
+  assert.deepEqual(first, shuffledOptions(options, 'caso-1'))
+  assert.deepEqual(first.map((item) => item.letter).sort(), ['a', 'b', 'c'])
+  assert.deepEqual(options.map((item) => item.letter), ['a', 'b', 'c'])
+  const places = new Set()
+  for (let index = 0; index < 30; index += 1) {
+    places.add(shuffledOptions(options, `caso-${index}`).findIndex((item) => item.letter === 'a'))
+  }
+  assert.equal(places.size, 3)
 })

@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ArrowRight, Check, Zap } from 'lucide-react'
 import { CaseFlowScene } from './CaseFlowScene'
 import { PagerChrome } from './PagerChrome'
 
+import { shuffledOptions } from '../lib/practice'
 import { challengeClosingLine } from '../lib/practiceFlow'
 
 export function closingLine(challenge) {
@@ -10,6 +11,7 @@ export function closingLine(challenge) {
 }
 
 export function PracticeRound({
+  caseId,
   challenge,
   index,
   total,
@@ -23,6 +25,10 @@ export function PracticeRound({
   const [result, setResult] = useState(null)
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState(null)
+  const options = useMemo(
+    () => shuffledOptions(challenge.options, `${caseId}-${challenge.position}`),
+    [challenge, caseId],
+  )
   const option = challenge.options.find((item) => item.letter === selected)
   const progress = Math.round(((index + 1) / total) * 100)
 
@@ -117,7 +123,7 @@ export function PracticeRound({
             <>
               <h3 className="practice-question">{challenge.question}</h3>
               <div className="options" role="radiogroup" aria-label={challenge.question}>
-                {challenge.options.map((item) => (
+                {options.map((item, order) => (
                   <button
                     type="button"
                     key={item.letter}
@@ -126,7 +132,7 @@ export function PracticeRound({
                     onClick={() => setSelected(item.letter)}
                     className={`option prompt-option ${selected === item.letter ? 'selected' : ''}`}
                   >
-                    <span className="prompt-letter">{item.letter.toUpperCase()}</span>
+                    <span className="prompt-letter">{String.fromCharCode(65 + order)}</span>
                     <div><b>{item.body}</b></div>
                     <i>{selected === item.letter && <Check size={16} />}</i>
                   </button>

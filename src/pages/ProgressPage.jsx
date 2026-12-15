@@ -1,6 +1,8 @@
 import { Check, Flame, Lock, Medal, Search, Sparkles, Trophy } from 'lucide-react'
 import { Layout, ProgressBar } from '../components/Layout'
+import { UseCaseCard } from '../components/UseCaseCard'
 import { useSkillbotData } from '../context/SkillbotData'
+import { startedCases } from '../lib/progress'
 
 const achievementIcons = { Trophy, Flame, Search, Medal }
 
@@ -13,8 +15,9 @@ function Stat({ icon: Icon, label, value, color }) {
   )
 }
 
-export function ProgressPage({ setPage }) {
+export function ProgressPage({ setPage, openCase }) {
   const { data } = useSkillbotData()
+  const started = startedCases(data.useCases, data.progress)
   return (
     <Layout page="progreso" setPage={setPage}>
       <section className="page progress-page">
@@ -43,6 +46,19 @@ export function ProgressPage({ setPage }) {
             <Stat icon={Flame} color="orange" value={`${data.streak} ${data.streak === 1 ? 'día' : 'días'}`} label="Racha actual" />
           </div>
         </div>
+        {started.length > 0 && (
+          <>
+            <section className="section-heading">
+              <div>
+                <h2>Casos en curso</h2>
+                <p>Los que empezaste y todavía no terminaste. Retomalos donde los dejaste.</p>
+              </div>
+            </section>
+            <div className="use-cases-grid">
+              {started.map((item) => <UseCaseCard key={item.id} item={item} onOpen={(id) => openCase(id, 'progreso')} />)}
+            </div>
+          </>
+        )}
         <section className="section-heading">
           <div>
             <h2>Progreso por habilidad</h2>
